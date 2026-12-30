@@ -43,5 +43,14 @@ python nytextract.py -o 2000.csv -d text 2000
 
 The script will generate a CSV "2000.csv". Story text files will be stored in a folder "text." This folder will have the exact same structure as the folder '2000.'
 
+#### Known changes in the article text
+
+The corpus did not store text the same way in every year. The script copies the text unchanged, so check for these two changes before comparing articles over time:
+
+- **Repeated opening.** Through October 21, 1990, the `Body` of most articles starts with `LEAD:`, then the opening paragraph, then the same paragraph again.
+- **Quotation marks.** The marks are `"` from October 22, 1990 through July 31, 1996 and `''` before and after. Some tokenizers count a `"` as a word.
+
+Both can shift word counts, readability scores and measures of vocabulary. [`drop_repeated_lead()` and `repair_nyt()`](https://github.com/notnews/unreadable_news/blob/main/scripts/data_utils.py) undo them.
+
 #### License
 Scripts are released under the [MIT License](https://opensource.org/licenses/MIT).
