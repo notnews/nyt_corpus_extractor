@@ -6,7 +6,7 @@ Once you have the NY Times Corpus, unzip it to a folder. And then run the script
 
 ### Requirements
 
-Python 3.11 or newer
+Python 3.14 or newer
 
 #### Installation
 
